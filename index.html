@@ -3,52 +3,55 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Carriers – Pacific Sun | WWII Naval Career Command &amp; Flight Sim</title>
-  <meta name="description" content="A character- and career-driven WWII Pacific naval command game: rise from captain of a single escort carrier escaping Pearl Harbor to commanding an entire task force at Midway — from campaign map to 3D cockpit." />
+  <title>Carriers – Pacific Sun</title>
+  <meta name="description" content="Rise from captain of a single escort carrier escaping Pearl Harbor to commanding an entire Pacific carrier task force at Midway — from the campaign map to the cockpit." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #071019;
-      --bg-alt: #0c1724;
-      --panel: #102030;
-      --panel-border: rgba(212, 168, 83, 0.24);
-      --brass: #d4a853;
-      --brass-bright: #ecd08b;
-      --ink: #edf2f7;
-      --muted: #9eb0c2;
-      --max: 1180px;
+      --bg: #0A0B0D;
+      --surface: #111317;
+      --ink: #F5F5F3;
+      --muted: #8E949C;
+      --crimson: #C83E2B;
+      --rule: rgba(255, 255, 255, 0.11);
+      --max: 1240px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.62;
+      font-weight: 400;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    h1, h2, h3, .brand {
-      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
-    a { color: var(--brass-bright); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a { color: var(--ink); text-decoration: none; }
+    a:hover { color: var(--crimson); }
 
-    /* Top Nav */
+    /* Minimal Top Bar */
     header.nav {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 50;
-      background: rgba(7, 16, 25, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--panel-border);
+      background: linear-gradient(180deg, rgba(10, 11, 13, 0.88) 0%, rgba(10, 11, 13, 0) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .nav-inner {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 13px 24px;
+      padding: 18px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -56,39 +59,58 @@
       flex-wrap: wrap;
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      font-size: 1.15rem;
-      color: var(--brass-bright);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .brand-ensign {
+      display: block;
+      width: 30px;
+      height: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
     .nav-links {
       display: flex;
-      gap: 24px;
-      font-size: 0.92rem;
-      flex-wrap: wrap;
+      gap: 28px;
+      font-size: 0.75rem;
     }
-    .nav-links a { color: var(--muted); font-weight: 500; }
-    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .nav-links a { color: rgba(245, 245, 243, 0.72); transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--ink); }
 
-    /* Hero */
+    /* Hero Banner */
     .hero {
       position: relative;
-      min-height: 78vh;
+      min-height: 86vh;
       display: flex;
       align-items: flex-end;
-      background: #050c14 url("assets/hero-pacific-sun.jpg") center center / cover no-repeat;
-      border-bottom: 1px solid var(--brass);
+      overflow: hidden;
+      background: #07080A url("assets/hero-pacific-sun.jpg") center center / cover no-repeat;
+      border-bottom: 1px solid var(--rule);
     }
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(7, 16, 25, 0.22) 0%,
-        rgba(7, 16, 25, 0.42) 48%,
-        rgba(7, 16, 25, 0.95) 100%
-      );
+      background:
+        linear-gradient(180deg, rgba(10, 11, 13, 0.42) 0%, rgba(10, 11, 13, 0.25) 38%, rgba(10, 11, 13, 0.96) 100%),
+        linear-gradient(90deg, rgba(10, 11, 13, 0.72) 0%, rgba(10, 11, 13, 0.10) 58%, rgba(10, 11, 13, 0.35) 100%);
+      z-index: 1;
+    }
+    .hero-rays {
+      position: absolute;
+      top: -18%;
+      right: -10%;
+      width: min(62vw, 760px);
+      height: min(62vw, 760px);
+      opacity: 0.085;
+      pointer-events: none;
+      z-index: 1;
     }
     .hero-inner {
       position: relative;
@@ -96,224 +118,263 @@
       max-width: var(--max);
       width: 100%;
       margin: 0 auto;
-      padding: 76px 24px 54px;
+      padding: 120px 28px 64px;
     }
-    .kicker {
+    .theater-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(200, 62, 43, 0.75);
+      font-size: 0.72rem;
+      color: rgba(245, 245, 243, 0.85);
+    }
+    .theater-ensign {
+      display: block;
+      width: 48px;
+      height: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      flex-shrink: 0;
+    }
+    .theater-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--crimson);
       display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--brass-bright);
-      border: 1px solid rgba(212, 168, 83, 0.45);
-      background: rgba(7, 16, 25, 0.76);
-      padding: 5px 12px;
-      border-radius: 3px;
-      margin-bottom: 16px;
-      font-weight: 600;
     }
     h1 {
-      margin: 0 0 14px;
-      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: 0.01em;
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.78);
+      margin: 0 0 18px;
+      font-size: clamp(2.8rem, 6.2vw, 5rem);
+      font-weight: 300;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    h1 strong {
+      font-weight: 600;
     }
     .hero-sub {
-      max-width: 740px;
-      font-size: clamp(1.04rem, 1.7vw, 1.22rem);
-      color: #e3ebf3;
-      margin: 0 0 24px;
-      font-weight: 400;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+      max-width: 680px;
+      font-size: clamp(1rem, 1.55vw, 1.18rem);
+      font-weight: 300;
+      color: rgba(245, 245, 243, 0.86);
+      margin: 0 0 32px;
     }
-    .badges {
+    .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px 28px;
+      font-size: 0.72rem;
+      color: var(--muted);
     }
-    .badge {
-      background: rgba(16, 32, 48, 0.88);
-      border: 1px solid var(--panel-border);
+    .meta-row span strong {
       color: var(--ink);
-      padding: 7px 14px;
-      font-size: 0.84rem;
       font-weight: 500;
-      border-radius: 4px;
     }
-    .badge.unity {
-      border-color: var(--brass);
-      color: var(--brass-bright);
-      font-weight: 600;
+    .meta-row .accent {
+      color: var(--crimson);
+      font-weight: 500;
     }
 
     /* Sections */
-    section { padding: 64px 24px; }
-    section.alt {
-      background: var(--bg-alt);
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    section {
+      padding: 88px 28px;
     }
-    .wrap { max-width: var(--max); margin: 0 auto; }
-    .sec-head { margin-bottom: 34px; }
-    .sec-label {
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--brass);
-      font-weight: 600;
-      margin-bottom: 6px;
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 22px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-size: 0.72rem;
+      color: var(--crimson);
+      margin-bottom: 8px;
     }
     h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
-    .sec-lead { color: var(--muted); max-width: 780px; margin: 0; font-size: 1rem; }
+    .sec-note {
+      max-width: 440px;
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
 
-    /* Pillars */
-    .grid-3 {
+    /* Editorial 3-Column Pillars (no boxes) */
+    .pillars {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 40px;
     }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: 6px;
-      padding: 24px;
+    .pillar {
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
     }
-    .card h3 {
-      margin: 0 0 10px;
-      color: var(--brass-bright);
-      font-size: 1.22rem;
-      font-weight: 600;
+    .pillar-num {
+      font-size: 0.72rem;
+      color: var(--crimson);
+      margin-bottom: 12px;
     }
-    .card p { margin: 0; color: #d3dde7; font-size: 0.95rem; }
+    .pillar h3 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
 
-    /* Gallery */
+    /* Borderless Widescreen Gallery */
     .gallery {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      gap: 52px 28px;
     }
-    .shot {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: zoom-in;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+    figure.shot {
       margin: 0;
+      cursor: zoom-in;
     }
-    .shot:hover {
-      transform: translateY(-2px);
-      border-color: var(--brass);
+    figure.shot.wide {
+      grid-column: 1 / -1;
     }
-    .shot.wide { grid-column: 1 / -1; }
-    .shot img {
+    .shot-frame {
+      overflow: hidden;
+      background: var(--surface);
+      aspect-ratio: 16 / 9;
+    }
+    .shot-frame img {
       display: block;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 100%;
       object-fit: cover;
-      background: #060d16;
+      transition: transform 0.35s ease, opacity 0.25s ease;
     }
-    .shot-cap {
-      padding: 16px 20px 18px;
-      border-top: 1px solid rgba(212, 168, 83, 0.16);
+    figure.shot:hover .shot-frame img {
+      transform: scale(1.018);
     }
-    .shot-title {
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 600;
-      color: var(--brass-bright);
-      font-size: 1.08rem;
-      margin-bottom: 4px;
+    figcaption.shot-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding-top: 14px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .shot-label {
+      font-size: 0.76rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .shot-label span {
+      color: var(--crimson);
+      margin-right: 8px;
     }
     .shot-desc {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin: 0;
+      max-width: 780px;
     }
 
-    /* Press Kit */
-    .fact-grid {
+    /* Fact Table */
+    .fact-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 0 36px;
     }
-    .fact {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: 5px;
-      padding: 16px 18px;
+    .fact-item {
+      padding: 18px 0;
+      border-top: 1px solid var(--rule);
     }
     .fact-k {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--brass);
-      font-weight: 600;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-    .fact-v { margin-top: 4px; font-size: 1rem; font-weight: 500; }
+    .fact-v {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
 
     footer {
-      padding: 28px 24px 40px;
-      text-align: center;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 28px 56px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
       color: var(--muted);
-      font-size: 0.86rem;
-      border-top: 1px solid var(--panel-border);
     }
 
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(3, 8, 14, 0.94);
+      background: rgba(6, 7, 9, 0.96);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 24px;
+      padding: 28px;
     }
     .lightbox.open { display: flex; }
-    .lightbox-box {
-      max-width: 1320px;
-      width: 100%;
-      text-align: center;
-    }
+    .lightbox-box { max-width: 1380px; width: 100%; text-align: center; }
     .lightbox-box img {
       max-width: 100%;
-      max-height: 80vh;
-      border: 1px solid var(--brass);
-      border-radius: 4px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+      max-height: 82vh;
+      display: block;
+      margin: 0 auto;
     }
     .lightbox-cap {
-      margin-top: 12px;
-      color: var(--ink);
-      font-size: 0.98rem;
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
+    .lightbox-cap strong { color: var(--ink); font-weight: 500; }
     .lightbox-close {
       position: fixed;
-      top: 16px;
-      right: 22px;
-      background: var(--panel);
-      color: var(--brass-bright);
-      border: 1px solid var(--brass);
-      border-radius: 4px;
-      padding: 6px 12px;
-      font-weight: 600;
+      top: 20px;
+      right: 26px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 7px 14px;
+      font-size: 0.72rem;
       cursor: pointer;
     }
+    .lightbox-close:hover { border-color: var(--crimson); color: var(--crimson); }
 
     @media (max-width: 900px) {
-      .grid-3, .gallery, .fact-grid {
-        grid-template-columns: 1fr;
-      }
-      .shot.wide { grid-column: auto; }
+      .pillars, .gallery, .fact-list { grid-template-columns: 1fr; }
+      figure.shot.wide { grid-column: auto; }
+      .hero { min-height: 76vh; }
+      .hero-rays { width: 90vw; height: 90vw; top: -10%; right: -22%; }
     }
   </style>
 </head>
@@ -321,193 +382,311 @@
 
   <header class="nav">
     <div class="nav-inner">
-      <div class="brand">Carriers – Pacific Sun</div>
-      <nav class="nav-links">
-        <a href="#vision">Chain of Command</a>
-        <a href="#showcase">Gameplay Gallery</a>
-        <a href="#press">Fact Sheet &amp; Contact</a>
+      <div class="brand">
+        <!-- Imperial Japanese Naval Ensign (16-ray Rising Sun, 1889-1945 historical emblem) -->
+        <svg class="brand-ensign" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Imperial Japanese Naval Ensign">
+          <defs>
+            <clipPath id="ensign-nav-clip"><rect width="90" height="60"/></clipPath>
+          </defs>
+          <rect width="90" height="60" fill="#F2EFE9"/>
+          <g clip-path="url(#ensign-nav-clip)" fill="#C83E2B">
+            <polygon points="38,30 128,17.2 128,30"/>
+            <polygon points="38,30 121.1,-4.4 126.4,7.4"/>
+            <polygon points="38,30 101.6,-33.6 111.3,-23.9"/>
+            <polygon points="38,30 72.4,-53.1 84.2,-47.8"/>
+            <polygon points="38,30 38,-60 50.8,-60"/>
+            <polygon points="38,30 3.6,-53.1 15.4,-58.4"/>
+            <polygon points="38,30 -25.6,-33.6 -15.9,-43.3"/>
+            <polygon points="38,30 -45.1,-4.4 -39.8,-16.2"/>
+            <polygon points="38,30 -52,30 -52,17.2"/>
+            <polygon points="38,30 -45.1,64.4 -50.4,52.6"/>
+            <polygon points="38,30 -25.6,93.6 -35.3,83.9"/>
+            <polygon points="38,30 3.6,113.1 -8.2,107.8"/>
+            <polygon points="38,30 38,120 25.2,120"/>
+            <polygon points="38,30 72.4,113.1 60.6,118.4"/>
+            <polygon points="38,30 101.6,93.6 91.9,103.3"/>
+            <polygon points="38,30 121.1,64.4 115.8,76.2"/>
+            <circle cx="38" cy="30" r="15"/>
+          </g>
+        </svg>
+        <span>Carriers</span>
+      </div>
+      <nav class="nav-links mono">
+        <a href="#command">Command</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#press">Fact Sheet</a>
       </nav>
     </div>
   </header>
 
   <section class="hero" style="padding:0;">
+    <!-- Subtle Rising Sun radial watermark behind upper right of hero -->
+    <svg class="hero-rays" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="#C83E2B" transform="translate(100,100)">
+        <polygon points="0,0 140,-14 140,14"/>
+        <polygon points="0,0 129,-54 139,-28"/>
+        <polygon points="0,0 99,-99 119,-79"/>
+        <polygon points="0,0 54,-129 79,-119"/>
+        <polygon points="0,0 -14,-140 14,-140"/>
+        <polygon points="0,0 -54,-129 -28,-139"/>
+        <polygon points="0,0 -99,-99 -79,-119"/>
+        <polygon points="0,0 -129,-54 -119,-79"/>
+        <polygon points="0,0 -140,14 -140,-14"/>
+        <polygon points="0,0 -129,54 -139,28"/>
+        <polygon points="0,0 -99,99 -119,79"/>
+        <polygon points="0,0 -54,129 -79,119"/>
+        <polygon points="0,0 14,140 -14,140"/>
+        <polygon points="0,0 54,129 28,139"/>
+        <polygon points="0,0 99,99 79,119"/>
+        <polygon points="0,0 129,54 119,79"/>
+        <circle cx="0" cy="0" r="28"/>
+      </g>
+    </svg>
+
     <div class="hero-inner">
-      <div class="kicker">WWII Pacific Naval Career Command &amp; Flight Simulation</div>
-      <h1>Carriers – Pacific Sun</h1>
+      <div class="theater-strip mono">
+        <svg class="theater-ensign" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Imperial Japanese Naval Ensign">
+          <defs>
+            <clipPath id="ensign-hero-clip"><rect width="90" height="60"/></clipPath>
+          </defs>
+          <rect width="90" height="60" fill="#F2EFE9"/>
+          <g clip-path="url(#ensign-hero-clip)" fill="#C83E2B">
+            <polygon points="38,30 128,17.2 128,30"/>
+            <polygon points="38,30 121.1,-4.4 126.4,7.4"/>
+            <polygon points="38,30 101.6,-33.6 111.3,-23.9"/>
+            <polygon points="38,30 72.4,-53.1 84.2,-47.8"/>
+            <polygon points="38,30 38,-60 50.8,-60"/>
+            <polygon points="38,30 3.6,-53.1 15.4,-58.4"/>
+            <polygon points="38,30 -25.6,-33.6 -15.9,-43.3"/>
+            <polygon points="38,30 -45.1,-4.4 -39.8,-16.2"/>
+            <polygon points="38,30 -52,30 -52,17.2"/>
+            <polygon points="38,30 -45.1,64.4 -50.4,52.6"/>
+            <polygon points="38,30 -25.6,93.6 -35.3,83.9"/>
+            <polygon points="38,30 3.6,113.1 -8.2,107.8"/>
+            <polygon points="38,30 38,120 25.2,120"/>
+            <polygon points="38,30 72.4,113.1 60.6,118.4"/>
+            <polygon points="38,30 101.6,93.6 91.9,103.3"/>
+            <polygon points="38,30 121.1,64.4 115.8,76.2"/>
+            <circle cx="38" cy="30" r="15"/>
+          </g>
+        </svg>
+        <span>Pacific Theater</span>
+        <span class="theater-dot"></span>
+        <span>1941–1942</span>
+        <span class="theater-dot"></span>
+        <span>USN vs. IJN</span>
+      </div>
+
+      <h1>Carriers <strong>– Pacific Sun</strong></h1>
       <p class="hero-sub">
-        Rise from captain of a single escort carrier escaping the disaster of Pearl Harbor,
-        to building a corps of trusted officers and veteran crews, to leading an entire Pacific
-        carrier task force at Midway — from the campaign map to the cockpit.
+        Rise from captain of a single battered escort carrier escaping Pearl Harbor to leading
+        an entire Pacific carrier task force at Midway — from the campaign map to the cockpit.
       </p>
-      <div class="badges">
-        <span class="badge unity">Made with Unity 6 HDRP</span>
-        <span class="badge">Windows PC (Steam · Dec 2027)</span>
-        <span class="badge">39 Warships · 20 Flyable Aircraft</span>
-        <span class="badge">Single-Player Campaign &amp; Local Skirmish</span>
+      <div class="meta-row mono">
+        <span class="accent">Made with Unity 6 HDRP</span>
+        <span><strong>Platform</strong> Windows PC (Steam)</span>
+        <span><strong>Roster</strong> 39 Warships · 20 Aircraft</span>
+        <span><strong>Launch</strong> December 2027</span>
       </div>
     </div>
   </section>
 
-  <section id="vision">
+  <section id="command">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-label">Why Carriers – Pacific Sun Stands Apart</div>
-        <h2>One Unbroken Chain of Command</h2>
-        <p class="sec-lead">
-          Most naval wargames force a choice between operational theater strategy, fleet command, or cockpit flight.
-          Carriers – Pacific Sun puts you in charge of all three—so organizing fuel, crews, and ship refits directly shapes
-          what happens when you grab the stick over an enemy carrier's flight deck.
+        <div>
+          <div class="sec-kicker mono">Chain of Command</div>
+          <h2>One career, from fleet logistics to the gunsight</h2>
+        </div>
+        <p class="sec-note">
+          Most wargames split grand strategy, carrier tactics, and first-person flight into separate titles.
+          Carriers – Pacific Sun binds all three inside one continuous campaign.
         </p>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Career &amp; Officer Progression</h3>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num mono">01 / Career</div>
+          <h3>Officers, prestige &amp; persistent crews</h3>
           <p>
-            Earn XP, Battle Record, and Command Points to rise from Commander to Captain, Commodore, and Admiral —
-            with rank directly governing fleet size and capital-ship command limits. Appoint named captains and
-            Air Group Commanders with distinct traits, claim Admiral's Gifts, and rescue surviving sailors from the
-            sea to redistribute veteran crews in port.
+            Earn XP, Battle Record, and Command Points to rise from Commander to Admiral — with rank directly
+            governing fleet size and capital-ship limits. Appoint named captains and Air Group Commanders,
+            requisition warships, claim Admiral's Gifts, and rescue surviving sailors to redistribute veteran crews in port.
           </p>
         </div>
-        <div class="card">
-          <h3>Configurable Ships &amp; Air Wings</h3>
+        <div class="pillar">
+          <div class="pillar-num mono">02 / Fleet</div>
+          <h3>Configurable ships &amp; carrier air wings</h3>
           <p>
-            Requisition new warships and customize hulls in the 3D Shipyard with upgraded AA batteries, radar,
-            ordnance presets, and period liveries. Configure per-carrier fighter, dive-bomber, and torpedo squadrons,
-            manage fleet fuel and logistics, and weigh rapid tender repairs against rear-area drydocks.
+            Tailor hulls in the 3D Shipyard with upgraded AA batteries, radar, weapon presets, and period liveries.
+            Configure per-carrier fighter, dive-bomber, and torpedo squadrons, organize fuel and harbor logistics,
+            and balance rapid tender repairs against rear-area drydocks.
           </p>
         </div>
-        <div class="card">
-          <h3>Map-to-Cockpit Tactical Command</h3>
+        <div class="pillar">
+          <div class="pillar-num mono">03 / Cockpit</div>
+          <h3>Map-to-cockpit tactical combat</h3>
           <p>
-            Plan intercepts across a 3D Solomon Islands theater built from 30 m satellite relief and a vintage
-            1942 H.O. paper chart (<code>T</code>). Manage flight-deck Air Ops (<code>G</code>), destroyer smoke screens,
-            AA flak walls, and live Damage Control (<code>F2</code>) — or press <code>F8</code> at any instant to fly
-            any friendly aircraft from its 3D cockpit.
+            Plot intercepts across a 30 m satellite Solomon Islands theater and 1942 H.O. paper chart (<code>T</code>).
+            Run carrier deck plans and Air Ops (<code>G</code>), destroyer smoke screens, AA flak walls, and live
+            Damage Control (<code>F2</code>) — or press <code>F8</code> at any moment to fly any friendly aircraft from its 3D cockpit.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="showcase" class="alt">
+  <section id="gallery" style="padding-top: 24px;">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-label">In-Engine Screenshots (Click Any Frame to Enlarge)</div>
-        <h2>Gameplay &amp; Command Walkthrough</h2>
-        <p class="sec-lead">
-          Captured live in Unity 6 HDRP — spanning CAG briefings in the carrier Ready Room, campaign chart plotting,
-          officer dossiers, 3D warship refits, deck operations, AA flak barrages, and first-person cockpit runs.
+        <div>
+          <div class="sec-kicker mono">In-Engine Stills · Unity 6 HDRP</div>
+          <h2>Practical gameplay &amp; combat showcase</h2>
+        </div>
+        <p class="sec-note">
+          Every still is captured live in-engine with zero pre-rendered cinematics. Click any frame to inspect full-size.
         </p>
       </div>
 
       <div class="gallery">
-        <figure class="shot wide" data-title="1. Carrier Air Group Ready Room — Mission Briefing &amp; CAG Command" data-desc="Inside the carrier's 3D Ready Room before launch: squadron assignments (VF-10, VB-10, VT-10), Solomon Islands tactical wall chart, and CAG pre-strike orders.">
-          <img src="assets/00-ready-room.jpg" alt="WWII Carrier Air Group Ready Room 1 Mission Briefing with chalkboard and Solomons map" loading="lazy" />
+        <figure class="shot wide" data-label="01 / Carrier Battle Pandemonium" data-desc="A6M2 Zeros tearing straight at a US fleet carrier and escort destroyer as both ships erupt in muzzle flashes, tracer streams, an airburst fireball, and volumetric black flak.">
+          <div class="shot-frame"><img src="assets/09-battle-pandemonium.jpg" alt="IJN Zeros diving on US carrier and destroyer firing tracers through flak and airburst fireball" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">1. Ready Room 1 — Carrier Air Group Mission Briefing</div>
-            <p class="shot-desc">Step inside the carrier's 3D Ready Room to review Air Group strike boards, aircraft recognition charts, and Solomon Islands theater maps before launch.</p>
+            <div>
+              <div class="shot-label mono"><span>01</span>Carrier Battle — AA Fire, Flak &amp; Incoming Strike</div>
+              <p class="shot-desc">Two Zeros bank straight into a combined carrier and destroyer flak curtain — live tracer streams, volumetric airbursts, and full 3D fleet defense.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot" data-title="2. Iconic Opening Screen &amp; Persistent Pacific Campaign" data-desc="Open in the December 7, 1941 Pearl Harbor prologue aboard escort carrier USS Pluck and carry every surviving ship, officer, and veteran crew forward across chapters.">
-          <img src="assets/01-opening-screen.jpg" alt="Carriers Opening Main Menu screen" loading="lazy" />
+        <figure class="shot" data-label="02 / Pearl Harbor — USS Pluck &amp; Battleship Row" data-desc="Open on December 7, 1941 aboard escort carrier USS Pluck steaming past Battleship Row, Ford Island, and the Oahu ridgeline as the raid begins.">
+          <div class="shot-frame"><img src="assets/11-pearl-pluck-row.jpg" alt="USS Pluck steaming past Battleship Row and Ford Island at Pearl Harbor" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">2. Opening Screen — Persistent Career Entry</div>
-            <p class="shot-desc">Begin a persistent 1941–1942 Pacific career or launch curated 3D skirmishes with full save, ship, and officer continuity.</p>
+            <div>
+              <div class="shot-label mono"><span>02</span>Pearl Harbor — USS Pluck Escapes</div>
+              <p class="shot-desc">Steer your escort carrier out of the morning raid past Battleship Row and Oahu's mountains to begin your career.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot" data-title="3. 1942 U.S. Navy H.O. Paper Chart ([T])" data-desc="Toggle seamlessly from the 3D Living Sea to an authentic 1942 hydrographic chart to track USS Pluck, Save Yorktown, and plot force intercepts with live bearing, ETA, and fuel.">
-          <img src="assets/03-ho-paper-chart.jpg" alt="1942 US Navy H.O. Paper Chart showing USS Pluck, Yorktown rescue objective, and intercept course" loading="lazy" />
+        <figure class="shot" data-label="03 / December 7 — Magazine Detonation" data-desc="Volumetric 6D explosion, flying steel debris, and surface shockwave engulfing a battleship along the harbor at dawn.">
+          <div class="shot-frame"><img src="assets/10-pearl-mag-fireball.jpg" alt="Volumetric magazine explosion fireball and steel fragments engulfing a battleship at dawn" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">3. 1942 H.O. Paper Chart — USS Pluck &amp; Force Intercepts</div>
-            <p class="shot-desc">Right-click enemy contacts on the Solomon Islands sector chart to measure bearing, nautical miles, ETA, and fuel and plot your task force's intercept.</p>
+            <div>
+              <div class="shot-label mono"><span>03</span>Magazine Detonation — Real-Time Destruction</div>
+              <p class="shot-desc">HDRP volumetric fireballs, shockwaves, and structural RayFire damage when heavy ordnance finds a ship's vitals.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot" data-title="4. Living Carrier Flight Deck — Wildcat on the Elevator" data-desc="Backlit fighters ride hangar elevators up to the pitching teak flight deck alongside animated flight crews and gun tubs.">
-          <img src="assets/04-flight-deck-elevator.jpg" alt="F4F Wildcat rising on backlit carrier elevator at sunset" loading="lazy" />
+        <figure class="shot wide" data-label="04 / Ready Room 1 — CAG Mission Briefing" data-desc="Inside the carrier's 3D Ready Room before launch: VF-10, VB-10, and VT-10 strike boards, aircraft recognition silhouettes, and Solomon Islands wall charts.">
+          <div class="shot-frame"><img src="assets/00-ready-room.jpg" alt="WWII Carrier Air Group Ready Room 1 with chalkboard and Solomons map" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">4. Living Carrier Deck — Aircraft Riding the Elevator</div>
-            <p class="shot-desc">Working hangar-to-deck elevators, wing unfolds, wind-over-deck launch timing, and animated deck crews.</p>
+            <div>
+              <div class="shot-label mono"><span>04</span>Ready Room 1 — CAG Command &amp; Briefings</div>
+              <p class="shot-desc">Plan sorties from the carrier's briefing room before stepping out onto the flight deck.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot" data-title="5. Lean-In Torpedo Sight ([F8]) — TBF-1 Avenger Bearing Down" data-desc="Lean straight into the illuminated Mk 23 torpedo director inside your 4K Avenger cockpit as the Japanese carrier task force fills the windscreen ahead.">
-          <img src="assets/05-avenger-leanin-sight.jpg" alt="Lean-in view behind brass Mk 23 torpedo director sight in TBF-1 Avenger bearing down on enemy carrier task force" loading="lazy" />
+        <figure class="shot" data-label="05 / Opening Screen" data-desc="Launch straight into a persistent 1941–1942 Pacific career or curated 3D skirmishes with full ship, officer, and damage continuity.">
+          <div class="shot-frame"><img src="assets/01-opening-screen.jpg" alt="Carriers Opening Main Menu screen" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">5. Live 3D Cockpit Lean-In ([F8]) — Bearing Down on Target</div>
-            <p class="shot-desc">Snap behind the brass Mk 23 torpedo director or dive-bomber sight to line up your drop manually, then press ESC to return to fleet command.</p>
+            <div>
+              <div class="shot-label mono"><span>05</span>Opening Screen — Career Entry</div>
+              <p class="shot-desc">Persistent Pacific career saves alongside instant standalone 3D skirmish battles.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot" data-title="6. Fleet Air Operations Desk ([G]) — Carrier Deck Plans &amp; Squadrons" data-desc="Inspect live elevator lifts and flight-deck queues across USS Yorktown and USS Pluck while organizing Veteran fighter and torpedo squadrons against enemy capital ships.">
-          <img src="assets/06-deck-plan-airops.jpg" alt="Fleet Air Operations Deck Plan UI for USS Yorktown and USS Pluck with squadrons and HIJMS Kongo target" loading="lazy" />
+        <figure class="shot" data-label="06 / 1942 H.O. Paper Chart [T]" data-desc="Toggle from the 3D Living Sea to an authentic 1942 hydrographic chart to track USS Pluck, Save Yorktown, and plot force intercepts.">
+          <div class="shot-frame"><img src="assets/03-ho-paper-chart.jpg" alt="1942 US Navy H.O. Paper Chart showing USS Pluck and Yorktown rescue intercept" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">6. Fleet Air Operations ([G]) — Deck Plans &amp; Squadrons</div>
-            <p class="shot-desc">Monitor carrier heading, headwind, elevator states, and runway queues across multiple carriers while tasking squadrons for CAP or strike missions.</p>
+            <div>
+              <div class="shot-label mono"><span>06</span>1942 H.O. Paper Chart — Task Force Plotting</div>
+              <p class="shot-desc">Right-click contacts across the Solomon Islands to compute bearing, ETA, and fuel and order an intercept.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot" data-title="7. Officer Dossiers, Portraits &amp; Appointments ([Tab])" data-desc="Inspect detailed officer dossiers with period portraits, nerve-under-fire checks, shiphandling traits, and port transfer assignments across your task force.">
-          <img src="assets/07-officer-dossier-portrait.jpg" alt="Fleet Officers Manila Dossier showing captain portrait USN 04, traits, nerve check, and ship assignments" loading="lazy" />
+        <figure class="shot" data-label="07 / Living Carrier Deck — Elevator Launch" data-desc="Backlit F4F Wildcat rising from the hangar deck to the pitching teak flight deck alongside deck crews and AA mounts.">
+          <div class="shot-frame"><img src="assets/04-flight-deck-elevator.jpg" alt="F4F Wildcat rising on backlit carrier elevator at sunset" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">7. Officer Selection — Manila Dossiers, Portraits &amp; Traits</div>
-            <p class="shot-desc">Appoint Veteran, Regular, or Green captains and CAGs whose nerve under fire, tactics, and traits directly shape combat performance.</p>
+            <div>
+              <div class="shot-label mono"><span>07</span>Carrier Deck — Wildcat on the Elevator</div>
+              <p class="shot-desc">Animated hangar-to-deck elevators, wing unfolds, and wind-over-deck launch cycles.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot" data-title="8. 3D Flagship Refit Dock — Ship Customization" data-desc="Orbit your ships in the 3D Refit Dock to install AA, radar, and ordnance upgrades while tailoring hull camouflage, teak/armored flight decks, and markings.">
-          <img src="assets/08-flagship-refit-dock.jpg" alt="USS Pluck CVE-01 in 3D Flagship Refit Dock with hull, deck, markings, and wear customization panels" loading="lazy" />
+        <figure class="shot" data-label="08 / Live Lean-In Cockpit Sight [F8]" data-desc="Lean directly behind the illuminated brass Mk 23 torpedo director inside a 4K TBF-1 Avenger cockpit bearing down on the enemy carrier task force.">
+          <div class="shot-frame"><img src="assets/05-avenger-leanin-sight.jpg" alt="Lean-in view behind brass Mk 23 torpedo director sight bearing down on enemy fleet" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">8. 3D Shipyard — Warship Refits &amp; Customization</div>
-            <p class="shot-desc">Customize hull paint schemes, flight-deck finishes, wear, and combat AA/radar refits on your flagship and escorts when berthed in friendly harbors.</p>
+            <div>
+              <div class="shot-label mono"><span>08</span>Cockpit Lean-In [F8] — Mk 23 Torpedo Sight</div>
+              <p class="shot-desc">Fly any friendly plane manually, line up the drop through period optics, and press ESC to return to fleet command.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot" data-title="9. Destroyer Flak Screen &amp; Task Force AA Barrage" data-desc="Escort destroyers and carriers throw up dense volumetric black-burst flak curtains and live tracer streams to break up incoming strikes.">
-          <img src="assets/09-flak-screen-barrage.jpg" alt="Carrier and escort destroyer putting up a volumetric AA flak screen" loading="lazy" />
+        <figure class="shot" data-label="09 / Fleet Air Operations [G]" data-desc="Inspect live elevator lifts, headwind, and runway queues across USS Yorktown and USS Pluck while organizing Veteran squadrons against enemy capital ships.">
+          <div class="shot-frame"><img src="assets/06-deck-plan-airops.jpg" alt="Fleet Air Operations Deck Plan UI for USS Yorktown and USS Pluck" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">9. Destroyer Flak Screen &amp; Fleet AA Defense</div>
-            <p class="shot-desc">Position escort screens, trigger destroyer smoke, and watch layered 5-inch, 40mm Bofors, and 20mm fire shred incoming waves.</p>
+            <div>
+              <div class="shot-label mono"><span>09</span>Fleet Air Operations — Deck Plans &amp; Squadrons</div>
+              <p class="shot-desc">Multi-carrier launch queues, elevator status, wind-over-deck indicators, and strike assignments.</p>
+            </div>
           </figcaption>
         </figure>
 
-        <figure class="shot wide" data-title="10. Midway-Scale Carrier Strikes — Whole Air Groups in Action" data-desc="Thirty-six dive bombers sweep past the escort screen directly over a four-carrier enemy fleet in full 3D tactical action.">
-          <img src="assets/10-midway-airgroup-strike.jpg" alt="Large air group formation of 36 dive bombers sweeping over four enemy carriers and escorts" loading="lazy" />
+        <figure class="shot" data-label="10 / Officer Dossiers &amp; Portraits [Tab]" data-desc="Appoint captains and CAGs from period Manila dossiers complete with profile portraits, nerve-under-fire checks, traits, and port transfer controls.">
+          <div class="shot-frame"><img src="assets/07-officer-dossier-portrait.jpg" alt="Fleet Officers Manila Dossier with portrait USN 04 and traits" loading="lazy" /></div>
           <figcaption class="shot-cap">
-            <div class="shot-title">10. Full-Scale Fleet Clashes — Leading Entire Air Groups</div>
-            <p class="shot-desc">Scale from a lone escort carrier at Pearl Harbor to multi-carrier task forces launching full-wing strikes over contested Pacific waters.</p>
+            <div>
+              <div class="shot-label mono"><span>10</span>Officer Selection — Portraits, Traits &amp; Nerve</div>
+              <p class="shot-desc">Named captains with period portraits, shiphandling ratings, and combat nerve checks carried across battles.</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="shot wide" data-label="11 / 3D Flagship Refit Dock — USS Pluck" data-desc="Orbit your flagship and escorts in the 3D Refit Dock to apply AA/radar upgrades, paint schemes, flight-deck finishes, markings, and combat wear.">
+          <div class="shot-frame"><img src="assets/08-flagship-refit-dock.jpg" alt="USS Pluck CVE-01 in 3D Flagship Refit Dock with customization panels" loading="lazy" /></div>
+          <figcaption class="shot-cap">
+            <div>
+              <div class="shot-label mono"><span>11</span>3D Shipyard — Configurable Flagship &amp; Fleet Refits</div>
+              <p class="shot-desc">Customize hull schemes, teak or armored flight decks, markings, and combat refits when berthed in friendly harbors.</p>
+            </div>
           </figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section id="press">
+  <section id="press" style="padding-top: 24px;">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-label">Press Kit &amp; Studio Overview</div>
-        <h2>Fact Sheet &amp; Contact</h2>
+        <div>
+          <div class="sec-kicker mono">Press Kit</div>
+          <h2>Fact sheet &amp; contact</h2>
+        </div>
       </div>
-      <div class="fact-grid">
-        <div class="fact"><div class="fact-k">Title</div><div class="fact-v">Carriers – Pacific Sun</div></div>
-        <div class="fact"><div class="fact-k">Developer</div><div class="fact-v">David Macdonald (Solo Indie)</div></div>
-        <div class="fact"><div class="fact-k">Location</div><div class="fact-v">New York, USA</div></div>
-        <div class="fact"><div class="fact-k">Engine</div><div class="fact-v">Unity 6 (6000.6.7f1) · HDRP</div></div>
-        <div class="fact"><div class="fact-k">Platform &amp; Target</div><div class="fact-v">Windows PC (Steam) · Dec 2027</div></div>
-        <div class="fact"><div class="fact-k">Contact</div><div class="fact-v"><a href="mailto:Dmacdonaldus@gmail.com">Dmacdonaldus@gmail.com</a></div></div>
+      <div class="fact-list">
+        <div class="fact-item"><div class="fact-k mono">Title</div><div class="fact-v">Carriers – Pacific Sun</div></div>
+        <div class="fact-item"><div class="fact-k mono">Developer</div><div class="fact-v">David Macdonald (Solo Indie)</div></div>
+        <div class="fact-item"><div class="fact-k mono">Location</div><div class="fact-v">New York, USA</div></div>
+        <div class="fact-item"><div class="fact-k mono">Engine</div><div class="fact-v">Unity 6 (6000.6.7f1) · HDRP</div></div>
+        <div class="fact-item"><div class="fact-k mono">Platform &amp; Launch</div><div class="fact-v">Windows PC (Steam) · Dec 2027</div></div>
+        <div class="fact-item"><div class="fact-k mono">Contact</div><div class="fact-v"><a href="mailto:Dmacdonaldus@gmail.com">Dmacdonaldus@gmail.com</a></div></div>
       </div>
     </div>
   </section>
 
-  <footer>
-    Carriers – Pacific Sun &copy; 2026 David Macdonald &middot; Made with Unity 6 HDRP &middot; Solomon Islands relief derived from Copernicus GLO-30 DEM
+  <footer class="mono">
+    <span>Carriers – Pacific Sun &copy; 2026 David Macdonald</span>
+    <span>Made with Unity 6 HDRP · Relief: Copernicus GLO-30 DEM</span>
   </footer>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
-    <button id="lb-close" class="lightbox-close" type="button">Close [ESC]</button>
+    <button id="lb-close" class="lightbox-close mono" type="button">Close [ESC]</button>
     <div class="lightbox-box">
       <img id="lb-img" src="" alt="" />
       <div id="lb-cap" class="lightbox-cap"></div>
@@ -525,12 +704,12 @@
         lb.classList.remove('open');
         lbImg.src = '';
       }
-      document.querySelectorAll('.shot').forEach(function (el) {
+      document.querySelectorAll('figure.shot').forEach(function (el) {
         el.addEventListener('click', function () {
           var img = el.querySelector('img');
           lbImg.src = img.src;
           lbImg.alt = img.alt;
-          lbCap.textContent = (el.getAttribute('data-title') || '') + ' — ' + (el.getAttribute('data-desc') || '');
+          lbCap.innerHTML = '<strong>' + (el.getAttribute('data-label') || '') + '</strong> — ' + (el.getAttribute('data-desc') || '');
           lb.classList.add('open');
         });
       });
